@@ -168,6 +168,13 @@ body.screen-shake {
   border-color: var(--border-strong);
 }
 
+.card-monkey {
+  grid-column: 1 / -1;
+  max-width: 530px;
+  width: 100%;
+  justify-self: center;
+}
+
 .card-header {
   display: flex;
   align-items: center;

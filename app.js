@@ -42,10 +42,12 @@
   const triggerBaby = document.getElementById("trigger-baby");
   const triggerTeeth = document.getElementById("trigger-teeth");
   const triggerLip = document.getElementById("trigger-lip");
+  const triggerMonkey = document.getElementById("trigger-monkey");
   const bubbleDog = document.getElementById("bubble-dog");
   const bubbleBaby = document.getElementById("bubble-baby");
   const bubbleTeeth = document.getElementById("bubble-teeth");
   const bubbleLip = document.getElementById("bubble-lip");
+  const bubbleMonkey = document.getElementById("bubble-monkey");
   const lookForm = document.getElementById("look-form");
   const lookInput = document.getElementById("look-input");
   const lookList = document.getElementById("look-list");
@@ -700,6 +702,11 @@
   triggerLip.addEventListener("click", () => {
     playFart(pickRandom(FART_VARIANTS), triggerLip);
     animateTrigger(triggerLip, "is-farting", bubbleLip, "i am pregnet", 520);
+  });
+
+  triggerMonkey.addEventListener("click", () => {
+    triggerDuet(triggerMonkey);
+    animateTrigger(triggerMonkey, "is-borking", bubbleMonkey, "my reaction after seeing ur gyaat", 520);
   });
 
   lookForm.addEventListener("submit", (e) => {
