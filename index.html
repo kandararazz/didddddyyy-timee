@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>didddddyyy timee</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="particle-layer" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <header class="hero-banner">
+      <h1>didddddyyy timee</h1>
+      <p class="hero-subtitle">
+        Click the funny faces or mash the soundboard buttons to unleash premium farts &amp; barks!
+      </p>
+
+      <div class="scoreboard" aria-live="polite">
+        <div class="score-pill score-fart">
+          <span class="score-emoji">💨</span>
+          <span class="score-label">Toots:</span>
+          <strong id="fart-count">0</strong>
+        </div>
+        <div class="score-pill score-bark">
+          <span class="score-emoji">🐶</span>
+          <span class="score-label">Borks:</span>
+          <strong id="bark-count">0</strong>
+        </div>
+        <div class="score-pill score-rank" id="rank-badge">
+          <span class="score-emoji">🏆</span>
+          <span id="rank-text">Silent Room</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Funny Pictures Stage -->
+      <section class="stage-grid" aria-label="Interactive funny pictures">
+        <!-- Picture 1: Grinning Dog -->
+        <article class="star-card card-dog" id="card-dog">
+          <div class="card-header">
+            <span class="tag tag-bark">Chief Bork Officer</span>
+            <span class="hint-chip">Tap photo to BARK!</span>
+          </div>
+
+          <button
+            type="button"
+            class="photo-trigger"
+            id="trigger-dog"
+            aria-label="Funny grinning dog picture. Click to bark!"
+          >
+            <img
+              src="assets/dog-grin.jpg"
+              alt="Funny white dog showing a huge toothy grin at the camera"
+              class="funny-photo"
+            />
+            <span class="meme-caption" aria-hidden="true">hdhehehehehhheh boiii</span>
+            <span class="comic-bubble" id="bubble-dog" aria-hidden="true">hdhehehehehhheh boiii</span>
+          </button>
+
+          <div class="card-body">
+            <h2>hdhehehehehhheh boiii</h2>
+            <p>Smiles like he definitely didn't just eat your shoe... or did he?</p>
+            <div class="card-actions">
+              <button type="button" class="btn btn-bark" data-action="random-bark" data-source="dog">
+                🐾 Random Bark
+              </button>
+              <button type="button" class="btn btn-fart" data-action="random-fart" data-source="dog">
+                💨 Sneaky Fart
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Picture 2: Wide-Eyed Baby -->
+        <article class="star-card card-baby" id="card-baby">
+          <div class="card-header">
+            <span class="tag tag-fart">Lord of Toots</span>
+            <span class="hint-chip">Tap photo to FART!</span>
+          </div>
+
+          <button
+            type="button"
+            class="photo-trigger"
+            id="trigger-baby"
+            aria-label="Funny wide-eyed shocked baby picture. Click to fart!"
+          >
+            <img
+              src="assets/wide-eyes.jpg"
+              alt="Funny baby staring with giant wide shocked eyes into the camera"
+              class="funny-photo"
+            />
+            <span class="meme-caption" aria-hidden="true">moommmy i need milk</span>
+            <span class="comic-bubble bubble-fart" id="bubble-baby" aria-hidden="true">moommmy i need milk</span>
+          </button>
+
+          <div class="card-body">
+            <h2>moommmy i need milk</h2>
+            <p>That exact face when the silent one turns out to be a tuba solo.</p>
+            <div class="card-actions">
+              <button type="button" class="btn btn-fart" data-action="random-fart" data-source="baby">
+                💨 Random Fart
+              </button>
+              <button type="button" class="btn btn-bark" data-action="random-bark" data-source="baby">
+                🐶 Surprise Bark
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Picture 3: Teeth Guy -->
+        <article class="star-card card-teeth" id="card-teeth">
+          <div class="card-header">
+            <span class="tag tag-bark">Teeth Check</span>
+            <span class="hint-chip">Tap photo to BARK!</span>
+          </div>
+
+          <button
+            type="button"
+            class="photo-trigger"
+            id="trigger-teeth"
+            aria-label="Funny man smiling with wild hair and big teeth asking how do i look"
+          >
+            <img
+              src="assets/teeth-guy.jpg"
+              alt="Funny man with wild hair and big crooked teeth grinning"
+              class="funny-photo"
+            />
+            <span class="meme-caption" aria-hidden="true">how do i look</span>
+            <span class="comic-bubble" id="bubble-teeth" aria-hidden="true">how do i look</span>
+          </button>
+
+          <div class="card-body">
+            <h2>how do i look</h2>
+
+            <div class="look-box">
+              <form class="look-form" id="look-form">
+                <label class="look-label" for="look-input">How does he look?</label>
+                <div class="look-input-row">
+                  <input
+                    type="text"
+                    id="look-input"
+                    class="look-input"
+                    maxlength="120"
+                    placeholder="Write how he looks..."
+                    autocomplete="off"
+                  />
+                  <button type="submit" class="btn btn-bark look-submit">Send</button>
+                </div>
+              </form>
+
+              <div class="look-presets" aria-label="Quick ratings">
+                <button type="button" class="chip-btn" data-look="10/10 handsome 🔥">10/10 handsome 🔥</button>
+                <button type="button" class="chip-btn" data-look="majestic king ✨">majestic king ✨</button>
+                <button type="button" class="chip-btn" data-look="bro needs braces 😭">bro needs braces 😭</button>
+              </div>
+
+              <ul class="look-list" id="look-list" aria-live="polite"></ul>
+            </div>
+
+            <div class="card-actions">
+              <button type="button" class="btn btn-bark" data-action="random-bark" data-source="teeth">
+                🐾 Random Bark
+              </button>
+              <button type="button" class="btn btn-fart" data-action="random-fart" data-source="teeth">
+                💨 Sneaky Fart
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Picture 4: Lip Guy -->
+        <article class="star-card card-lip" id="card-lip">
+          <div class="card-header">
+            <span class="tag tag-fart">Big News</span>
+            <span class="hint-chip">Tap photo to FART!</span>
+          </div>
+
+          <button
+            type="button"
+            class="photo-trigger"
+            id="trigger-lip"
+            aria-label="Funny man pouting his lip saying i am pregnet"
+          >
+            <img
+              src="assets/lip-guy.jpg"
+              alt="Funny man staring intensely while pushing out his bottom lip"
+              class="funny-photo"
+            />
+            <span class="meme-caption" aria-hidden="true">i am pregnet</span>
+            <span class="comic-bubble bubble-fart" id="bubble-lip" aria-hidden="true">i am pregnet</span>
+          </button>
+
+          <div class="card-body">
+            <h2>i am pregnet</h2>
+            <p>Staring directly into your soul with zero regrets.</p>
+            <div class="card-actions">
+              <button type="button" class="btn btn-fart" data-action="random-fart" data-source="lip">
+                💨 Random Fart
+              </button>
+              <button type="button" class="btn btn-bark" data-action="random-bark" data-source="lip">
+                🐶 Surprise Bark
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- FX Controls & Chaos Button -->
+      <section class="studio-bar" aria-label="Sound effects studio controls">
+        <div class="controls-grid">
+          <label class="control-item">
+            <span class="control-title">🔊 Volume: <strong id="vol-val">85%</strong></span>
+            <input type="range" id="volume-slider" min="0" max="100" step="1" value="85" />
+          </label>
+
+          <div class="control-toggles">
+            <button type="button" class="btn btn-toggle" id="echo-toggle" aria-pressed="false">
+              🚽 Bathroom Echo: OFF
+            </button>
+            <button type="button" class="btn btn-chaos" id="chaos-btn">
+              💥 MEGA CHAOS (Space)
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Soundboard Grid -->
+      <section class="soundboard-wrap" aria-label="Fart and Bark Soundboard">
+        <div class="board-column board-farts">
+          <div class="board-title-row">
+            <h3>💨 Fart Arsenal</h3>
+            <span class="kbd-hint">Keys 1–5</span>
+          </div>
+          <div class="pad-grid">
+            <button type="button" class="sound-pad pad-fart" data-sound="fart-ripper" data-key="1">
+              <span class="pad-key">1</span>
+              <span class="pad-icon">🎺</span>
+              <span class="pad-name">Wet Ripper</span>
+              <span class="pad-desc">Classic cheek-flapper</span>
+            </button>
+
+            <button type="button" class="sound-pad pad-fart" data-sound="fart-squeaker" data-key="2">
+              <span class="pad-key">2</span>
+              <span class="pad-icon">🎈</span>
+              <span class="pad-name">Tiny Squeaker</span>
+              <span class="pad-desc">High-tension toot</span>
+            </button>
+
+            <button type="button" class="sound-pad pad-fart" data-sound="fart-cannon" data-key="3">
+              <span class="pad-key">3</span>
+              <span class="pad-icon">💣</span>
+              <span class="pad-name">Bass Cannon</span>
+              <span class="pad-desc">Subwoofer earthquake</span>
+            </button>
+
+            <button type="button" class="sound-pad pad-fart" data-sound="fart-machinegun" data-key="4">
+              <span class="pad-key">4</span>
+              <span class="pad-icon">🥁</span>
+              <span class="pad-name">Poot-Poot-Poot</span>
+              <span class="pad-desc">Rapid-fire stutter</span>
+            </button>
+
+            <button type="button" class="sound-pad pad-fart" data-sound="fart-question" data-key="5">
+              <span class="pad-key">5</span>
+              <span class="pad-icon">❓</span>
+              <span class="pad-name">Question Fart</span>
+              <span class="pad-desc">Suspiciously upward</span>
+            </button>
+
+            <button type="button" class="sound-pad pad-fart pad-special" data-action="random-fart">
+              <span class="pad-key">🎲</span>
+              <span class="pad-icon">🌪️</span>
+              <span class="pad-name">Mystery Fart</span>
+              <span class="pad-desc">Surprise me!</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="board-column board-barks">
+          <div class="board-title-row">
+            <h3>🐶 Bark Arsenal</h3>
+            <span class="kbd-hint">Keys Q–R</span>
+          </div>
+          <div class="pad-grid">
+            <button type="button" class="sound-pad pad-bark" data-sound="bark-woof" data-key="q">
+              <span class="pad-key">Q</span>
+              <span class="pad-icon">🦴</span>
+              <span class="pad-name">Big Boof</span>
+              <span class="pad-desc">Deep chesty woof</span>
+            </button>
+
+            <button type="button" class="sound-pad pad-bark" data-sound="bark-yip" data-key="w">
+              <span class="pad-key">W</span>
+              <span class="pad-icon">⚡</span>
+              <span class="pad-name">Ankle-Biter Yip</span>
+              <span class="pad-desc">Hyper tiny pup</span>
+            </button>
+
+            <button type="button" class="sound-pad pad-bark" data-sound="bark-double" data-key="e">
+              <span class="pad-key">E</span>
+              <span class="pad-icon">📢</span>
+              <span class="pad-name">Double Bork</span>
+              <span class="pad-desc">Mailman alert!</span>
+            </button>
+
+            <button type="button" class="sound-pad pad-bark" data-sound="bark-growl" data-key="r">
+              <span class="pad-key">R</span>
+              <span class="pad-icon">😤</span>
+              <span class="pad-name">Grumpy Grr-Bark</span>
+              <span class="pad-desc">Guarding the couch</span>
+            </button>
+
+            <button type="button" class="sound-pad pad-bark pad-special" data-action="random-bark">
+              <span class="pad-key">🎲</span>
+              <span class="pad-icon">🐕</span>
+              <span class="pad-name">Random Bork</span>
+              <span class="pad-desc">Spin the doggy wheel</span>
+            </button>
+
+            <button type="button" class="sound-pad pad-combo" data-action="combo-duet">
+              <span class="pad-key">🔥</span>
+              <span class="pad-icon">🎭</span>
+              <span class="pad-name">Bark + Fart Duet</span>
+              <span class="pad-desc">Pure comedy gold</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Pro tip: Use keyboard keys <code>1–5</code>, <code>Q–R</code>, or press <code>Space</code> for instant chaos.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
